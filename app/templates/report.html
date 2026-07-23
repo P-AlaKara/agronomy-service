@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Potato Agronomy Report {{ report.report_id }}</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="page report-page">
+      <header class="report-header">
+        <div>
+          <p class="eyebrow">Potato agronomy report</p>
+          <h1>{{ report.inputs.variety }} in {{ report.inputs.location.label }}</h1>
+          <p>Planting date: {{ report.inputs.planting_date }} · Generated: {{ report.generated_at[:10] }}</p>
+        </div>
+        <button onclick="window.print()" class="print-button">Print / Save PDF</button>
+      </header>
+
+      <section class="summary-grid">
+        <article>
+          <span>Maturity</span>
+          <strong>{{ report.season_overview.maturity_class }}</strong>
+          <p>{{ report.season_overview.maturity_days_min }}-{{ report.season_overview.maturity_days_max }} reference days</p>
+        </article>
+        <article>
+          <span>Harvest window</span>
+          <strong>{{ report.season_overview.estimated_harvest_window.start }}</strong>
+          <p>to {{ report.season_overview.estimated_harvest_window.end }} · {{ report.season_overview.estimated_harvest_window.confidence }}</p>
+        </article>
+        <article>
+          <span>Weather basis</span>
+          <strong>{{ report.weather.source }}</strong>
+          <p>{{ report.weather.note }}</p>
+        </article>
+      </section>
+
+      <section>
+        <h2>Season Timeline</h2>
+        <div class="timeline">
+          {% for item in report.timeline %}
+            <article>
+              <span>{{ item.stage.replace("_", " ") }}</span>
+              <strong>{{ item.estimated_date }}</strong>
+              <p>{{ item.confidence }} · {{ item.gdd_target }} GDD</p>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section>
+        <h2>Disease And Pest Watchlist</h2>
+        <div class="watchlist">
+          {% for item in report.disease_pest_watchlist %}
+            <article class="risk-{{ item.risk }}">
+              <div>
+                <h3>{{ item.name }}</h3>
+                <span>{{ item.risk }}</span>
+              </div>
+              <p><strong>Why:</strong> {{ item.reason }}</p>
+              <p><strong>Scout:</strong> {{ item.scouting_notes }}</p>
+              <p><strong>Manage:</strong> {{ item.management_notes }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section>
+        <h2>Best Practices By Stage</h2>
+        <div class="practice-grid">
+          {% for group in report.practices_by_stage %}
+            <article>
+              <h3>{{ group.stage.replace("_", " ") }}</h3>
+              <ul>
+                {% for action in group.actions %}
+                  <li>{{ action }}</li>
+                {% endfor %}
+              </ul>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section>
+        <h2>14-Day Weather Snapshot</h2>
+        {% if report.weather.alerts %}
+          <div class="alerts">
+            {% for alert in report.weather.alerts %}
+              <p><strong>{{ alert.date }} {{ alert.type.replace("_", " ") }}:</strong> {{ alert.detail }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Max C</th><th>Min C</th><th>Rain mm</th><th>Humidity %</th></tr>
+          </thead>
+          <tbody>
+            {% for day in report.weather.forecast_14day %}
+              <tr>
+                <td>{{ day.date }}</td>
+                <td>{{ day.temp_max_c }}</td>
+                <td>{{ day.temp_min_c }}</td>
+                <td>{{ day.precip_mm }}</td>
+                <td>{{ day.humidity_pct }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <footer>
+        <p>{{ report.content_note }}</p>
+        <p>Report ID: {{ report.report_id }}</p>
+      </footer>
+    </main>
+  </body>
+</html>

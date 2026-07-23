@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: potato-agronomy-report-service
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.4
+      - key: DATABASE_URL
+        fromDatabase:
+          name: potato-agronomy-db
+          property: connectionString
+      - key: APP_ENV
+        value: production
+      - key: BASE_URL
+        sync: false
+
+databases:
+  - name: potato-agronomy-db
+    plan: free

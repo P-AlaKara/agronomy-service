@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Potato Agronomy Report</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="page form-page">
+      <section class="intro">
+        <p class="eyebrow">Kenya v1</p>
+        <h1>Potato Agronomy Report</h1>
+        <p>Generate a one-time, print-ready season report for a single field.</p>
+      </section>
+
+      <form action="/reports/form" method="post" class="report-form">
+        <label>
+          Variety
+          <select name="variety" required>
+            {% for variety in varieties %}
+              <option value="{{ variety.name }}">{{ variety.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          Location
+          <input name="location" required placeholder="Nakuru, Kenya">
+        </label>
+        <label>
+          Planting date
+          <input type="date" name="planting_date" required>
+        </label>
+        <label>
+          Field size, ha
+          <input type="number" name="field_size_ha" min="0" step="0.01">
+        </label>
+        <label>
+          Irrigation
+          <select name="irrigation_type">
+            <option value="">Not specified</option>
+            <option value="rainfed">Rainfed</option>
+            <option value="drip">Drip</option>
+            <option value="sprinkler">Sprinkler</option>
+          </select>
+        </label>
+        <label>
+          Seed source
+          <select name="seed_source">
+            <option value="">Not specified</option>
+            <option value="certified">Certified</option>
+            <option value="farm_saved">Farm saved</option>
+          </select>
+        </label>
+        <label>
+          Previous crop
+          <input name="previous_crop" placeholder="maize">
+        </label>
+        <label>
+          Priority
+          <select name="priority">
+            <option value="">Not specified</option>
+            <option value="yield">Yield</option>
+            <option value="storage">Storage</option>
+            <option value="fresh_market">Fresh market</option>
+          </select>
+        </label>
+        <label class="wide">
+          Email, optional
+          <input type="email" name="contact_email" placeholder="farmer@example.com">
+        </label>
+        <button type="submit">Generate report</button>
+      </form>
+    </main>
+  </body>
+</html>
