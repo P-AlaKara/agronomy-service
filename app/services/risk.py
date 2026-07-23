@@ -8,7 +8,7 @@ RISK_LABELS = {0: "low", 1: "moderate", 2: "high"}
 
 
 def score_watchlist(
-    diseases_pests: list[DiseasePest],
+    disease_pests: list[DiseasePest],
     variety: Variety,
     timeline: list[dict],
     weather: dict,
@@ -17,7 +17,7 @@ def score_watchlist(
 ) -> list[dict]:
     soon_stages = _stages_in_window(timeline)
     rows = []
-    for item in diseases_pests:
+    for item in disease_pests:
         score = 0
         reasons = []
         if set(item.affected_stages).intersection(soon_stages):
